@@ -4,4 +4,7 @@ param(
 
 $servers = Import-Csv -Path $Path
 
-Write-Output $servers
+
+foreach ($new in $servers) {
+    Write-Output "Checking $($new.Name) $($new.IP)..."
+}
