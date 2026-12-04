@@ -24,5 +24,8 @@ $report = foreach ($disk in $disks) {
     }
 }
 
-
 $report
+
+$report | Export-Csv -Path "C:\temp\disk-report.csv" -NoTypeInformation -Encoding UTF8
+
+$report | ConvertTo-Html -Title 'Disk Space Report' | Out-File -FilePath "C:\temp\disk-report.html" -Encoding UTF8
