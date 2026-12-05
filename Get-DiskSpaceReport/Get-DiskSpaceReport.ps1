@@ -1,6 +1,7 @@
 
 param(
-    [int]$Threshold = 70
+    [int]$Threshold = 15,
+    [string]$OutDir = $PSScriptRoot
 )
 
 $disks = Get-CimInstance -ClassName Win32_LogicalDisk -Filter "DriveType=3"
@@ -26,6 +27,18 @@ $report = foreach ($disk in $disks) {
 
 $report
 
-$report | Export-Csv -Path "C:\temp\disk-report.csv" -NoTypeInformation -Encoding UTF8
+$report | Export-Csv -Path "$OutDir\disk-report.csv" -NoTypeInformation -Encoding UTF8
 
-$report | ConvertTo-Html -Title 'Disk Space Report' | Out-File -FilePath "C:\temp\disk-report.html" -Encoding UTF8
+$style = @"
+<style>
+  body  { font-family: Segoe UI, Arial; }
+  table { border-collapse: collapse; }
+  th, td { border: 1px solid #ccc; padding: 4px 10px; }
+  th    { background: #eee; }
+  .low  { background: #f8d7da; color: #a00; font-weight: bold; }
+</style>
+"@
+
+$html = $report | ConvertTo-Html -Title 'Disk Space Report' -Head $style
+$html = $html -replace '<td>LOW</td>', '<td class="low">LOW</td>'
+$html | Out-File -FilePath "$OutDir\disk-report.html" -Encoding UTF8
