@@ -23,4 +23,10 @@ $report = foreach ($evt in $events) {
         Message = ($evt.Message -split "`n")[0]
     }
 }
-$report | Sort-Object -Property TimeCreated -Descending
+$report | Sort-Object -Property TimeCreated -Descending | Format-Table -AutoSize
+Write-Host "Top errors:"
+$report |
+    Group-Object -Property Source, EventID |
+    Sort-Object -Property Count -Descending |
+    Select-Object -First 5 |
+    Select-Object -Property Count, Name
