@@ -12,6 +12,8 @@ checks and reporting.
 |---|---|---|
 | [Get-ServerStatus](Get-ServerStatus/) | Pings servers from a CSV list and saves availability to JSON | `Import-Csv`, `Test-Connection`, `ConvertTo-Json` |
 | [Get-DiskSpaceReport](Get-DiskSpaceReport/) | Checks free space on local disks, flags disks below a threshold and exports a CSV and HTML report | `Get-CimInstance`, `Export-Csv`, `ConvertTo-Html` |
+| [Get-RecentErrors](Get-RecentErrors/) | Finds recent errors in Windows event logs, shows the most frequent ones and saves an HTML report | `Get-WinEvent`, `Group-Object`, `ConvertTo-Html -Fragment` |
+
 
 Each script has its own README with usage examples.
 
